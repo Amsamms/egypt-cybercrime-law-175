@@ -11,8 +11,8 @@
 <style>
 :root{
   --disp:'Sora',system-ui,sans-serif; --body:'Manrope',system-ui,sans-serif;
-  --y:#fff27a; --cy:#aef6ff; --lime:#c6ff8f; --pink:#ffd1ec; --wt:#ffffff;
-  --shadow:0 4px 30px rgba(60,8,80,.38), 0 1px 2px rgba(40,0,60,.28);
+  --y:#ffe85c; --cy:#9af0ff; --lime:#b7ff7a; --pink:#ffd1ec; --wt:#ffffff;
+  --shadow:0 2px 4px rgba(28,0,40,.6), 0 8px 28px rgba(28,0,40,.5);
 }
 html[dir="rtl"]{ --disp:'Cairo',sans-serif; --body:'Tajawal','Cairo',sans-serif; }
 *{box-sizing:border-box}
@@ -25,7 +25,7 @@ body{font-family:var(--body);color:#fff;background:#ff4d8d;-webkit-font-smoothin
   background:linear-gradient(125deg,#ff4d8d,#b24bff,#4a6bff,#23c4ff,#ff6a3d,#ff4d8d);
   background-size:360% 360%;animation:gmove 24s ease infinite}
 @keyframes gmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-#bg .blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;mix-blend-mode:screen}
+#bg .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.5;mix-blend-mode:soft-light}
 #bg .b1{width:46vw;height:46vw;background:#ffe14d;left:-8vw;top:-10vw;animation:f1 26s ease-in-out infinite}
 #bg .b2{width:40vw;height:40vw;background:#4bffd0;right:-6vw;top:8vh;animation:f2 30s ease-in-out infinite}
 #bg .b3{width:42vw;height:42vw;background:#ff8ad4;left:18vw;bottom:-14vw;animation:f3 28s ease-in-out infinite}
@@ -33,7 +33,8 @@ body{font-family:var(--body);color:#fff;background:#ff4d8d;-webkit-font-smoothin
 @keyframes f1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(8vw,6vh) scale(1.15)}}
 @keyframes f2{0%,100%{transform:translate(0,0) scale(1.05)}50%{transform:translate(-7vw,7vh) scale(.9)}}
 @keyframes f3{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(5vw,-7vh) scale(1.2)}}
-#bg .veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%, transparent 40%, rgba(120,20,90,.16) 100%)}
+#bg .veil{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%, transparent 36%, rgba(60,8,70,.30) 100%)}
+#bg .tint{position:absolute;inset:0;background:linear-gradient(160deg, rgba(38,4,55,.22), rgba(4,10,55,.26));pointer-events:none}
 
 /* ===== chrome ===== */
 .topL{position:fixed;top:22px;inset-inline-start:30px;z-index:40;display:flex;align-items:center;gap:11px;color:#fff}
@@ -61,7 +62,7 @@ h1.big{font-family:var(--disp);font-weight:800;line-height:.98;letter-spacing:-1
 h2.big{font-family:var(--disp);font-weight:800;line-height:1.0;letter-spacing:-.5px;margin:0;
   font-size:clamp(34px,7vw,92px);text-shadow:var(--shadow)}
 .huge{font-family:var(--disp);font-weight:800;line-height:.9;margin:0;font-size:clamp(60px,15vw,200px);letter-spacing:-3px;text-shadow:var(--shadow)}
-.sub{font-family:var(--body);font-weight:500;font-size:clamp(15px,2vw,23px);line-height:1.45;margin:18px auto 0;max-width:900px;opacity:.96;text-shadow:0 2px 14px rgba(50,0,60,.3)}
+.sub{font-family:var(--body);font-weight:600;font-size:clamp(15px,2vw,23px);line-height:1.45;margin:18px auto 0;max-width:900px;text-shadow:0 1px 3px rgba(25,0,38,.62), 0 4px 18px rgba(25,0,38,.5)}
 .slide.left .sub{margin-inline:0}
 .accent{color:var(--y)} .accent2{color:var(--cy)} .accent3{color:var(--lime)}
 .num{font-family:var(--disp);font-weight:800;color:#fff}
@@ -79,7 +80,7 @@ h2.big{font-family:var(--disp);font-weight:800;line-height:1.0;letter-spacing:-.
 .duo{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:30px;text-align:start}
 @media(max-width:760px){.duo{grid-template-columns:1fr;gap:18px}}
 .duo .col .ct{font-family:var(--disp);font-weight:800;font-size:clamp(26px,4.5vw,58px);line-height:1;text-shadow:var(--shadow)}
-.duo .col p{font-family:var(--body);font-weight:500;font-size:clamp(15px,1.8vw,21px);line-height:1.5;margin:14px 0 0;opacity:.96;text-shadow:0 2px 12px rgba(50,0,60,.3)}
+.duo .col p{font-family:var(--body);font-weight:600;font-size:clamp(15px,1.8vw,21px);line-height:1.5;margin:14px 0 0;text-shadow:0 1px 3px rgba(25,0,38,.6), 0 4px 16px rgba(25,0,38,.45)}
 .duo .col .ct.a{color:var(--cy)} .duo .col .ct.b{color:var(--y)}
 
 /* big number trio */
@@ -120,7 +121,7 @@ h2.big{font-family:var(--disp);font-weight:800;line-height:1.0;letter-spacing:-.
 </style>
 </head>
 <body>
-<div id="bg"><div class="grad"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="veil"></div></div>
+<div id="bg"><div class="grad"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="tint"></div><div class="veil"></div></div>
 
 <div class="topL">
   <svg class="seal" viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="22" stroke="#fff" stroke-width="1.6" opacity=".85"/><path d="M24 11l9 4v8c0 6-4 10-9 12-5-2-9-6-9-12v-8l9-4z" stroke="#fff" stroke-width="1.7" fill="rgba(255,255,255,.16)"/><path d="M19 24h3l1.5-4 2 8 1.5-4h3" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
